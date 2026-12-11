@@ -1,6 +1,6 @@
 ---
 title:          "DGGS-Q: A Multi-Agent Framework for Traceable Natural Language Querying over DGGS-Indexed Geospatial Data"
-date:           2026-01-01
+date:           2026-12-10
 selected:       true
 cover:          /assets/images/covers/cover_dggsq.jpg
 category:       paper
