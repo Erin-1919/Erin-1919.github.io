@@ -13,5 +13,5 @@ authors:
 - "Liang, S.H.L."
 links:
   DOI: https://doi.org/10.1080/13658816.2026.2772039
-  PDF: /assets/pdf/papers/2026_IJGIS_Li_DGGSQTraceableNLQuerying_published.pdf
+  PDF: /assets/pdf/papers/2026_IJGIS_Li_DGGS-Q_published.pdf
 ---
