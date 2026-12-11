@@ -124,12 +124,30 @@ These were live on the pre-migration site and are preserved by `redirect_from` /
 - **`prototype`** — working branch.
 - **`backup-original-site`** — the pre-migration site at `da1b6df`, local and on origin. Do not touch; it holds the only copies of 13 retired gallery images and the original full-size photos.
 
-GitHub Pages has occasionally not picked up a push. If no build appears, request one:
+Deploys run as the `pages build and deployment` workflow. Check one with `gh run`, not the
+`pages/builds` API — **that legacy endpoint lies.** It reported `errored` for a deployment that
+had in fact succeeded, and its `error.message` is always the useless `Page build failed.`
+
+```bash
+gh run list --limit 3                                    # name, conclusion, headSha
+gh run view <id> --json conclusion,jobs --jq '{conclusion, jobs: [.jobs[] | {name, conclusion}]}'
+```
+
+A deploy takes roughly two minutes end to end — the `build` job finishes about a minute before
+`deploy` does. Checking the live site before `deploy` completes gives 404s that look like a
+failed build. Wait for `deploy`, then confirm against the site itself:
+
+```bash
+curl -s https://Erin-1919.github.io/publications/ | grep -c '<slug or title>'
+```
+
+GitHub Pages has occasionally not picked up a push. If no run appears at all, request a build:
 
 ```bash
 gh api -X POST repos/Erin-1919/Erin-1919.github.io/pages/builds
-gh api repos/Erin-1919/Erin-1919.github.io/pages/builds/latest --jq '{status, commit: .commit[0:7]}'
 ```
+
+Don't fire that while a run is in flight — it cancels the running one and starts over.
 
 ## Skills
 
